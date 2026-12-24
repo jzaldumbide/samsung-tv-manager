@@ -124,6 +124,29 @@ Si además deseas **desinstalar paquetes WGT de terceros** desde la interfaz web
 
 ---
 
+## Preguntas frecuentes — Modos del TV y requisitos
+
+### ¿El televisor debe estar en modo TV o en el Smart Hub?
+**No.** Solo necesita estar encendido y conectado a la misma red local (Wi-Fi o Ethernet):
+- **Dentro de cualquier app de Samsung (YouTube, Plex, Netflix, Disney+, etc.):** funcionan normalmente el control remoto, el estado en vivo, cambiar de app y cerrar la app actual.
+- **En una entrada HDMI (Fire TV Stick, Apple TV, consola, decodificador):** Volumen, Mute, Fuente/HDMI, Ajustes, Home y Apagar funcionan siempre. Al pulsar **Abrir** en una app de Samsung, el televisor salta automáticamente desde el HDMI hacia esa app. Las flechas y OK controlarán el dispositivo HDMI solo si **Anynet+ (HDMI-CEC)** está activado en ambos equipos.
+- **En Standby (apagado):** las APIs de red se suspenden; usa el botón **Wake-on-LAN (WoL)** (si tu modelo lo soporta) o el control físico para encenderlo primero.
+
+### ¿El televisor necesita Developer Mode activado?
+**No.** La mayoría de las funciones trabajan de inmediato en cualquier Samsung Tizen tras aceptar una sola vez el aviso *"Permitir"* en pantalla:
+
+| Funcionalidad | Modo Estándar (Sin Developer Mode) | Developer Mode (`12345` + SDB) |
+|---|---|---|
+| Descubrimiento multi-TV en LAN (SSDP + `:8001`) | Sí | Sí |
+| Control Remoto Visual y envío de texto | Sí | Sí |
+| Abrir / Cerrar apps y estado en vivo (`running`/`visible`) | Sí | Sí |
+| Íconos reales 250×250 del TV y Favoritas | Sí | Sí |
+| Wake-on-LAN (WoL) | Sí | Sí |
+| Desinstalar apps WGT de terceros (`sdb uninstall`) | No | **Sí** |
+| Inventario exacto de paquetes SDB (`applist`) | No | **Sí** |
+
+---
+
 ## Arquitectura y seguridad
 
 | Capa | Tecnología | Responsabilidad |

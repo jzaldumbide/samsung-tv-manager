@@ -124,6 +124,29 @@ If you also want to **uninstall third-party WGT apps** directly from the web int
 
 ---
 
+## FAQ — TV Modes & Requirements
+
+### Does the TV need to be in TV mode or on the Smart Hub?
+**No.** The TV only needs to be powered on and connected to the same local network (Wi-Fi or Ethernet):
+- **Inside any Samsung app (YouTube, Plex, Netflix, Disney+, etc.):** all controls, live status, app switching, and closing work normally.
+- **On an HDMI input (Fire TV Stick, Apple TV, game console, set-top box):** Volume, Mute, Source/HDMI, Settings, Home, and Power work directly. Clicking **Open** on a Samsung app automatically switches the TV from HDMI to that Tizen app. Arrow/OK keys control external HDMI devices only if **Anynet+ (HDMI-CEC)** is enabled on both devices.
+- **In Standby (powered off):** Samsung network APIs sleep; use **Wake-on-LAN (WoL)** (if supported by your TV model) or the physical remote to turn it on first.
+
+### Does the TV need Developer Mode enabled?
+**No.** Most features work out of the box on any Samsung Tizen Smart TV after approving the one-time on-screen pairing prompt:
+
+| Capability | Standard Mode (No Developer Mode) | Developer Mode (`12345` + SDB) |
+|---|---|---|
+| Multi-TV LAN discovery (SSDP + `:8001`) | Yes | Yes |
+| Visual Remote Control & live text input | Yes | Yes |
+| Open / Close apps & live status (`running`/`visible`) | Yes | Yes |
+| Real 250×250 TV app icons & Favorites | Yes | Yes |
+| Wake-on-LAN (WoL) | Yes | Yes |
+| Uninstall third-party WGT apps (`sdb uninstall`) | No | **Yes** |
+| Authoritative SDB package inventory (`applist`) | No | **Yes** |
+
+---
+
 ## Architecture & Security
 
 | Layer | Technology | Responsibility |
