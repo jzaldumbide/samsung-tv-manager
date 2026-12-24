@@ -1,0 +1,24 @@
+services:
+  samsung-tv-manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: samsung-tv-manager:latest
+    container_name: samsung-tv-manager
+    restart: unless-stopped
+    # Host networking enables SSDP multicast TV discovery (239.255.255.250:1900)
+    # and Wake-on-LAN UDP broadcast directly on your home LAN.
+    network_mode: host
+    environment:
+      HOST: ${HOST:-0.0.0.0}
+      PORT: ${PORT:-8765}
+      LAN_SUBNET: ${LAN_SUBNET:-192.168.1.0/24}
+      CLIENT_NAME: ${CLIENT_NAME:-SamsungTVManager}
+      # Recommended on Smart Home LANs: set APP_PIN and SESSION_SECRET in .env
+      APP_PIN: ${APP_PIN:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      DB_PATH: /app/data/smart_tv_manager.db
+      FRONTEND_DIST: /app/frontend/dist
+      SDB_PATH: /usr/local/bin/sdb
+    volumes:
+      - ./data:/app/data

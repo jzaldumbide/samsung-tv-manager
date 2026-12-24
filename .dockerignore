@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+backend/.env
+backend/.venv
+backend/__pycache__
+backend/.pytest_cache
+backend/data
+data
+*.db
+*.sqlite
+*.sqlite3
+frontend/node_modules
+frontend/dist
+.DS_Store
+*.log

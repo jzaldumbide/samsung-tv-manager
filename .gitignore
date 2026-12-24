@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Datos locales y secretos (tokens, DB local, variables)
+.env
+backend/.env
+*.db
+*.sqlite
+*.sqlite3
+data/
+backend/data/
+
+# OS / IDE
+.DS_Store
+.vscode/
+*.log

@@ -1,0 +1,17 @@
+{
+  "name": "Samsung TV Manager",
+  "short_name": "Samsung TV",
+  "description": "Self-hosted Smart Home Media Hub and Visual Remote Control for Samsung Tizen Smart TVs",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
