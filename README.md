@@ -67,7 +67,7 @@ HOST=0.0.0.0
 PORT=8765
 LAN_SUBNET=192.168.1.0/24
 CLIENT_NAME=SamsungTVManager
-# Strongly recommended on a shared home LAN:
+# Default example PIN for LAN access (strongly recommended to change it to your own PIN):
 APP_PIN=2026
 SESSION_SECRET=replace-with-openssl-rand-hex-32
 ```
